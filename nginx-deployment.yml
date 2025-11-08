@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 2 # Specifies that 2 replicas of the Pod should be maintained
+  selector:
+    matchLabels:
+      app: nginx # The Deployment manages Pods with the label 'app: nginx'
+  template: # Defines the Pod template
+    metadata:
+      labels:
+        app: nginx # Labels applied to the Pods created by this Deployment
+    spec:
+      containers:
+      - name: nginx # Name of the container
+        image: nginx:1.12 # Docker image to use for the container
+        ports:
+        - containerPort: 80 # Port exposed by the container

@@ -1,0 +1,5 @@
+# How to install minikube
+
+1. Install Docker (or KVM, Virtualbox...)
+2. Install kubectl
+3. Install minikube
